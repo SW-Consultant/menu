@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>SW Consultant Chat</title>
+<style>
+  /* Общие стили */
+  body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Анимация фона */
+  body::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.05) 1%, transparent 1%) repeat;
+    background-size: 50px 50px;
+    animation: moveBg 30s linear infinite;
+    z-index: 0;
+  }
+
+  @keyframes moveBg {
+    0% { transform: rotate(0deg) translate(0,0); }
+    100% { transform: rotate(360deg) translate(0,0); }
+  }
+
+  /* Контейнер чата */
+  .chat-container {
+    position: relative;
+    z-index: 1;
+    width: 400px;
+    max-width: 90%;
+    height: 600px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  }
+
+  /* Область сообщений */
+  .messages {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* Сообщения пользователя */
+  .message.user {
+    align-self: flex-end;
+    background: rgba(255,255,255,0.3);
+    color: #000;
+    padding: 10px 15px;
+    border-radius: 20px 20px 0 20px;
+    max-width: 70%;
+    animation: fadeIn 0.5s;
+  }
+
+  /* Сообщения бота */
+  .message.bot {
+    align-self: flex-start;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 20px 20px 20px 0;
+    max-width: 70%;
+    animation: fadeIn 0.5s;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px);}
+    to { opacity: 1; transform: translateY(0);}
+  }
+
+  /* Форма ввода */
+  .input-container {
+    display: flex;
+    padding: 10px 20px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+  }
+
+  .input-container input {
+    flex: 1;
+    padding: 10px 15px;
+    border-radius: 50px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+  }
+
+  .input-container button {
+    margin-left: 10px;
+    padding: 10px 20px;
+    border-radius: 50px;
+    border: none;
+    background: #6a11cb;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .input-container button:hover {
+    background: #2575fc;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="chat-container">
+  <div class="messages" id="messages">
+    <div class="message bot">Привет! Я SW Consultant. Как я могу помочь вам сегодня?</div>
+  </div>
+  <div class="input-container">
+    <input type="text" id="userInput" placeholder="Напишите сообщение...">
+    <button onclick="sendMessage()">Отправить</button>
+  </div>
+</div>
+
+<script>
+  function sendMessage() {
+    const input = document.getElementById('userInput');
+    const messageText = input.value.trim();
+    if(messageText === '') return;
+
+    // Добавляем сообщение пользователя
+    const messages = document.getElementById('messages');
+    const userMessage = document.createElement('div');
+    userMessage.classList.add('message', 'user');
+    userMessage.textContent = messageText;
+    messages.appendChild(userMessage);
+
+    // Очистка поля ввода
+    input.value = '';
+    messages.scrollTop = messages.scrollHeight;
+
+    // Ответ бота (пример)
+    setTimeout(() => {
+      const botMessage = document.createElement('div');
+      botMessage.classList.add('message', 'bot');
+      botMessage.textContent = 'Спасибо за ваше сообщение! Я скоро отвечу.';
+      messages.appendChild(botMessage);
+      messages.scrollTop = messages.scrollHeight;
+    }, 800);
+  }
+
+  // Отправка по Enter
+  document.getElementById('userInput').addEventListener('keydown', function(e) {
+    if(e.key === 'Enter') sendMessage();
+  });
+</script>
+
+</body>
+</html>
